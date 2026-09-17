@@ -41,3 +41,4 @@ converter/version.h
 interpreter/alan.version.c
 interpreter/alan.version.h
 interpreter/version.h
+.cache

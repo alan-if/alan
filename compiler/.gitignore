@@ -31,3 +31,5 @@ unittests.so
 winalan
 *.d
 Makefile.local
+*.profraw
+
