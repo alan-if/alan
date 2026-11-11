@@ -184,6 +184,8 @@ static void restoreStrings(AFILE saveFile) {
             Aint length;
             char *string;
             rc = fread((void *)&length, sizeof(Aint), 1, saveFile);
+            if (length < 0)
+                syserr("Corrupt save file: negative string length");
             string = allocate(length+1);
             rc = fread((void *)string, 1, length, saveFile);
             setInstanceAttribute(initEntry->instanceCode, initEntry->attributeCode, toAptr(string));
@@ -229,9 +231,12 @@ static void restoreEventQueue(AFILE saveFile) {
     (void)rc;                   /* UNUSED */
 
     rc = fread((void *)&eventQueueTop, sizeof(eventQueueTop), 1, saveFile);
+    if (eventQueueTop < 0)
+        syserr("Corrupt save file: negative event queue size");
     if (eventQueueTop > eventQueueSize) {
         deallocate(eventQueue);
         eventQueue = allocate(eventQueueTop*sizeof(eventQueue[0]));
+        eventQueueSize = eventQueueTop;
     }
     rc = fread((void *)&eventQueue[0], sizeof(eventQueue[0]), eventQueueTop, saveFile);
 }
